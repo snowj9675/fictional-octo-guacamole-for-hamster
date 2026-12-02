@@ -4,5 +4,5 @@
   "private": true,
   "type": "module",
   "engines": { "node": "22.x" },
-  "scripts": { "test": "node --test", "build": "node --check api/usage.js && node --check lib/monitor.js && node --check public/app.js" }
+  "scripts": { "test": "node --test", "build": "node --check api/usage.js && node --check api/accounts.js && node --check lib/monitor.js && node --check lib/connections.js && node --check lib/auth.js && node --check public/app.js && node --check public/accounts.js" }
 }

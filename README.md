@@ -1,6 +1,16 @@
 # Allowance — Vercel Hobby usage API test
 
-A small, dependency-free test dashboard. It answers one question before building a full monitoring system: **does the supported Vercel billing API return resource consumption for this Hobby team?**
+A small, dependency-free dashboard for multiple Vercel accounts. It lists projects and tests whether the supported billing API returns consumption for each team. **Hobby allowance counters were not returned in the live test on the Primary account; adding accounts does not remove that limitation.**
+
+## Manage accounts in the dashboard
+
+Enter your dashboard password, then select **Load accounts**. Add a connection or edit an existing connection to replace its token, name, or optional team ID. A blank replacement token keeps the saved token. New credentials are checked against Vercel before they are stored. **Save and apply** writes `VERCEL_MONITOR_ACCOUNTS` as a sensitive Production environment variable and redeploys this same dashboard automatically. No secrets are returned by the account-list endpoint or saved in browser storage. Removing a connection removes it from the dashboard configuration only; Vercel projects remain in place.
+
+The server needs a separate `VERCEL_CONFIG_TOKEN` belonging to the hosting team, plus `MONITOR_HOST_PROJECT_ID` and `MONITOR_HOST_TEAM_ID`. This credential can update this project's environment settings and deploy this project. It stays independent of monitored tokens, so replacing a connection does not replace the credential used to save settings. Rotate the hosting credential in Vercel environment settings if it expires. Production credentials are not exposed to Preview deployments.
+
+Wait for each configuration deployment to complete before making another change. The dashboard checks saved revision markers and prevents stale deployments from overwriting newer saved settings. This small personal app is designed for one settings editor at a time, not concurrent administration. If settings save but deployment cannot start, **Apply saved settings** retries deployment without asking for the tokens again.
+
+An account imported without a runtime token can contain a clearly labeled project snapshot. It does not claim live project or usage access. Use **Add token** to enable live refresh for that account. Connected ChatGPT accounts do not grant this deployed app their credentials automatically.
 
 ## What it checks
 
