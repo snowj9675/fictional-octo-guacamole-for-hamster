@@ -1,0 +1,8 @@
+{
+  "name": "hobby-usage-test",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": { "test": "node --test", "build": "node --check api/usage.js && node --check lib/monitor.js && node --check public/app.js" }
+}
